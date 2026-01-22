@@ -1,0 +1,44 @@
+{% comment %} The template means a design we can create lot of different
+webpages in a template directory. we can create this pages by using HTML, CSS,
+JS, Bootstrap, Tailwind,jQuery, React js, etc. Step 1: Create a folder
+"templates" in website directory Step 2: Create a HTML file in it Step 3: Add
+Directory path in "setting.py" file of website Syntax: os.path.join(BASE_DIR,
+"Folder Name") os.path.join(BASE_DIR, 'template')
+'DIRS':[os.path.join[BASE_DIR,'template']]; {% endcomment %}
+
+{% comment %} 
+
+* Importing ready made HTML template in Django Project => 
+To import ready made HTML template in django project we required two folder i.e template and static the template folder consist of all the html file, and the static folder consist of all supportive file such as css, js, images, Bootstrap
+
+* Steps-----
+1. Create a "static" folder near "templates" folder.
+2. Add all html files in "templates" folder and all css, js, images etc in "static" folder.
+3. Add a url code in setting.py file.
+STATICFILES_DIRS = [
+  os.path.join(BASE_DIR, 'static')
+]
+4. To use static folder contents.
+Syntax = static/filename
+
+{% endcomment %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+  </head>
+  <body>
+    <center>
+      <h1>MD Software Solutions</h1>
+      <hr color="orange" />
+        <a href="">Home</a>&nbsp; &nbsp; &nbsp; &nbsp;
+        <a href="aboutus">About Us</a>&nbsp; &nbsp; &nbsp; &nbsp;
+        <a href="contactus">Contact Us</a>&nbsp; &nbsp; &nbsp; &nbsp;
+        <a href="services">Services</a>
+      <hr color="orange" />
+    </center>
+  </body>
+</html>

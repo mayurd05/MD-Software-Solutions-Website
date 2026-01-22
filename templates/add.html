@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Addition of Two Numbers</h1>
+    <form action="addoutput" method="post">
+        {% comment %} CSRF = > Cross Site Request Forgery {% endcomment %}
+        {% csrf_token %}
+      Enter the First No.1: <input type="text" name="number1" id="" />
+      <br /><br />
+      Enter the Second No.2: <input type="text" name="number2" id="" />
+      <br /><br />
+      <input type="submit" name="btnSubmit" value="Add" />
+    </form>
+  </body>
+</html>
