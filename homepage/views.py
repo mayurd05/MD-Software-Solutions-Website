@@ -122,5 +122,38 @@ def admin_show_emp(request):
 
     return render(request, 'admin_show_emp.html',{'empList':x})
 
-def admin_single_emp(request):
-    return render(request, 'admin_single_emp.html')
+def admin_single_emp(request,id):
+    x = employee.objects.get(id=id) #1st param is column, 2nd is data 
+    return render(request, 'admin_single_emp.html',{'record':x})
+
+# Transfer Value (id) from Hyperlink to View
+# Step 1. => Attach value with Url (hyperlink)
+# <a href="PageName/{{Variable.column}}">View</a>
+
+# Step 2. => Pass Argument in View
+#   def viewrecord(request,id):
+#           return render(request, 'admin/viewrecord.html)
+
+# Step 3. => Pass Argument in Url File
+# Path('view_record/<ind:id>')
+
+# Show and Get Single Record From Database =>
+# Step 1. => Read Specific record from Table Using Object.get() 
+# x.employee.objects.get(id=id)
+# Step 2. => Transfer object list to Dictionary Variable
+#       return render(request, 'Page Name',{'Dictionary':value})
+# Step 3. => Access variable to get all records from library 
+#                   {{n.name}}
+
+def admin_del_emp(request,id):
+    x = employee.objects.get(id=id)
+    x.delete()
+    return render(request, 'admin_del_emp_suc.html')
+
+# Delete in Database
+# I. Read specific record from table using object.get()
+# Syntax => 1. ObjectName = ModelName.objects.get(id=id)
+# x = employee.objects.get(id=id)
+
+# 2. call delete() Function
+#   x.delete()

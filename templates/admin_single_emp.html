@@ -7,9 +7,23 @@
             <div id="page-content">
               <div id="content">
                  <div class="post">
-                    <h2>Employee Information</h2>
+                    <h2>View Employee Record👨🏽‍💼</h2>
                  </div>
-                 
+                 <form action="/del_success/{{record.id}}" method="post">
+                  {% csrf_token %}
+                  <div class="form m-5 p-5 border bg-light rounded shadow ">
+                        ID: <input type="text" class="form-control" placeholder="Enter your EMP ID" id="eid" name="empid" value="{{record.id}}"><br><br>                      
+                        Name: <input type="text" class="form-control" placeholder="Enter your Name" id="ename" name="txtname" value="{{record.name}}"><br><br>
+                        Mobile: <input type="text" class="form-control" placeholder="Enter your Mobile no." id="Mobile no." name="emobile" value="{{record.mobile}}"><br><br>
+                        Email: <input type="text" class="form-control" placeholder="Enter your email" id="email" name="email" value="{{record.email}}"><br><br>
+                         Address: <input type="text" class="form-control" placeholder="Enter your address" id="address" name="address" value="{{record.address}}"><br><br>
+                        City: <input type="text" class="form-control" placeholder="Enter your city" id="city" name="city" value="{{record.city}}"><br><br>
+                        Designation: <input type="text" class="form-control" placeholder="Enter your Designation" id="Designation" name="desg" value="{{record.designation}}"><br><br>
+                        Salary: <input type="text" class="form-control" placeholder="Enter your Salary" id="salary" name="salary" value="{{record.salary}}"><br><br>
+                        <input type="submit" class="btn btn-info" value="Update">
+                        <input type="submit" class="btn btn-danger" value="Delete">
+                        </form>
+                  </div>
                 <div style="clear: both">&nbsp;</div>
               </div>
               <!-- end #content -->

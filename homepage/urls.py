@@ -48,6 +48,7 @@ urlpatterns = [
     path('add_emp', views.add_Emp, name="Add Employee Page"),
     path('empsuccess', views.add_emp_success, name="Emp Success"),
     path('empshow', views.admin_show_emp, name="Show Emp Page"),
-    path('empsingle',views.admin_single_emp, name="Single Employee Info Page"),
+    path('empsingle/<int:id>',views.admin_single_emp, name="Single Employee Info Page"),
+    path('del_success/<int:id>', views.admin_del_emp,name="Delete Employee Page"),
 
 ]
